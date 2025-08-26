@@ -1,0 +1,46 @@
+class MakeupBrand:
+    def __init__(self, name, country, year_established):
+        self._name = name
+        self._country = country
+        self._year_established = year_established
+        self._products = []  
+    def add_product(self, product_name, price):
+        self._products.append({"name": product_name, "price": price})
+        return f"✅ {product_name} added to {self._name}."
+
+    def brand_info(self):
+        return f"{self._name} ({self._country}, est. {self._year_established})"
+
+    def list_products(self):
+        if not self._products:
+            return "No products added yet."
+        return "\n".join([f"- {p['name']} (${p['price']})" for p in self._products])
+
+brand1 = MakeupBrand("Maybelline", "USA", 1915)
+print(brand1.brand_info())
+
+print(brand1.add_product("Fit Me Foundation", 15))
+print(brand1.add_product("Colossal Mascara", 10))
+
+print("Products available:")
+print(brand1.list_products())
+class LuxuryMakeupBrand(MakeupBrand):
+    def __init__(self, name, country, year_established, celebrity_endorsed):
+        # call parent constructor
+        super().__init__(name, country, year_established)
+        self._celebrity_endorsed = celebrity_endorsed
+
+    def brand_info(self):
+        return f"{self._name} (Luxury, endorsed by {self._celebrity_endorsed}) from {self._country}"
+
+    def launch_limited_edition(self, product_name, price):
+        self._products.append({"name": product_name + " (Limited Edition)", "price": price})
+        return f"🌟 Limited edition {product_name} launched by {self._name}!"
+
+
+lux_brand = LuxuryMakeupBrand("Fenty Beauty", "USA", 2017, "Rihanna")
+print(lux_brand.brand_info())
+print(lux_brand.add_product("Gloss Bomb Lip Gloss", 19))
+print(lux_brand.launch_limited_edition("Diamond Highlighter", 45))
+print("Luxury products available:")
+print(lux_brand.list_products())
